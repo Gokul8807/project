@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MECH FORGE</title>
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font: Montserrat (as used in your CSS) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <!-- Link to your custom CSS file -->
+    <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="mechforgecode.css" rel="stylesheet">    
+    <link rel="stylesheet" href="mechforgecode.js">
+    <script src="mechforge.js"></script>
+</head>
+<body>
+  <div class="lines">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+<!-- Nav section -->
+ 
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <a class="navbar-brand" href="#">
+        <!-- Placeholder for your logo. Replace src with your actual image path. -->
+        <img src="WHITE LOGO.png" alt="MechForge Logo" class="navbar-logo">
+        <span class="logo-text">MechForge</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#">Home </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Events</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Register</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">FAQ</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Contact</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!--Head section-->
+<section id="home-section" class="relative h-screen flex items-center justify-center bg-cover bg-center">
+    <div class="absolute inset-0 bg-gradient"></div>
+    <div class="relative z-10 text-center px-4">
+        <h1 id="main-title" class="animate-fade-in-down">
+            MECHFORGE<span class="accent-2k25"> 2K'25</span>
+        </h1>
+        <p class="tagline animate-fade-in-down delay-200">
+            Forging The Future. Of Engineering.
+        </p>
+        <p class="date-location animate-fade-in-down delay-300">
+            September 16th & 17th, 2025
+        </p>
+        <p class="date-location animate-fade-in-down delay-400">
+            Vel Tech High Tech Mechanical Department
+        </p>
+        <a href="#events" class="explore-animated-button">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+             Explore Events
+        </a>
+    </div>
+</section>
+ <!-- Events page -->
+   <!-- Events page -->
+
+
+<div class="event-page-section-container" id="event-schedule-section">
+    <h2 class="text-4xl font-bold text-white mb-4 text-center">Event Schedule</h2>
+    <p class="text-xl text-gray-300 mb-5 text-center">Day 1 - September 16th, 2025</p>
+
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <!-- Event Card 1 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-400">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-file-alt"></i> Paper</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Paper Presentation</h4>
+                        <p class="text-gray-300">Showcase your innovative research and project ideas.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('paper\ presentation.jpg');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">Paper Presentation</h4>
+                            <p class="text-gray-300">Dive deep into cutting-edge research and present your innovative ideas to a panel of experts. Get feedback and network with peers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 2 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-500">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-book"></i> CADD</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">CADD WARZ</h4>
+                        <ul class="list-disc text-gray-300 text-left w-100 pl-4">
+                            <li>Prelims: Quick design task</li>
+                            <li>Battle Round: Real-time design challenge</li>
+                        </ul>
+                    </div>
+                    <div class="hover-content" style="background-image: url('CAD\ 1\ \(1\).jpg');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">CADD WARZ</h4>
+                            <p class="text-gray-300">Test your design skills in a high-pressure environment. From preliminary sketches to real-time 3D modeling, only the best will survive!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 3 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-900">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-utensils"></i> Lunch</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Lunch Break</h4>
+                        <p class="text-gray-300">Recharge and network with fellow participants.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('https://placehold.co/400x250/151226/E0E0E0?text=Lunch+Break+Image');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">Lunch Break</h4>
+                            <p class="text-gray-300">Enjoy a delicious meal and take this opportunity to connect with other participants, share ideas, and build new friendships.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 4 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-600">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-question"></i> Quiz</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">QUIZ</h4>
+                        <p class="text-gray-300">Tests your core engineering knowledge.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('Quiz\ time.jfif');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">QUIZ</h4>
+                            <p class="text-gray-300">A challenging quiz to test your fundamental and advanced engineering knowledge across various disciplines. Prepare to be tested!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 5 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-700">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-link"></i> Connect</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">CONNEXIONS</h4>
+                        <p class="text-gray-300">Crack the word chain from visual clues.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">CONNEXIONS</h4>
+                            <p class="text-gray-300">A unique event where you connect the dots! Solve visual clues to unravel a chain of words and emerge victorious.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 6 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-800">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-chalkboard-teacher"></i> Workshop</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">WORKSHOP</h4>
+                        <p class="text-gray-300">Learn something new - hands-on and engaging.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('teacher-giving-presentation-classroom.jpg');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">WORKSHOP</h4>
+                            <p class="text-gray-300">Participate in an interactive workshop designed to give you practical skills and insights into emerging technologies. Hands-on learning guaranteed!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+        </div>
+    </div>
+</div>
+
+  
+
+
+ <!-- Events page d-2 -->
+<div class="event-page-section-container" id="event-schedule-section">
+    <h2 class="text-4xl font-bold text-white mb-4 text-center">Event Schedule</h2>
+    <p class="text-xl text-gray-300 mb-5 text-center">Day 2 - September 17th, 2025</p>
+
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <!-- Event Card 1 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-400">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-file-alt"></i> Dance</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Group Dance</h4>
+                        <p class="text-gray-300">Showcase your innovative research and project ideas.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('paper\ presentation.jpg');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">Group Dancce</h4>
+                            <p class="text-gray-300">Dive deep into cutting-edge research and present your innovative ideas to a panel of experts. Get feedback and network with peers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 2 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-500">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-book"></i> Flim</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Short Film Contest </h4>
+                        <ul class="list-disc text-gray-300 text-left w-100 pl-4">
+                            <li>Prelims: Quick design task</li>
+                            <li>Battle Round: Real-time design challenge</li>
+                        </ul>
+                    </div>
+                    <div class="hover-content" style="background-image: url('CAD\ 1\ \(1\).jpg');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">Flim</h4>
+                            <p class="text-gray-300">Test your design skills in a high-pressure environment. From preliminary sketches to real-time 3D modeling, only the best will survive!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 3 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-600">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-question"></i>Sign</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Group Singing</h4>
+                        <p class="text-gray-300">Tests your core engineering knowledge.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('Quiz\ time.jfif');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">Group Singing</h4>
+                            <p class="text-gray-300">A challenging quiz to test your fundamental and advanced engineering knowledge across various disciplines. Prepare to be tested!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Event Card 4 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-900">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-utensils"></i> Lunch</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">3. Lunch Break</h4>
+                        <p class="text-gray-300">Recharge and network with fellow participants.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('https://placehold.co/400x250/151226/E0E0E0?text=Lunch+Break+Image');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">3. Lunch Break</h4>
+                            <p class="text-gray-300">Enjoy a delicious meal and take this opportunity to connect with other participants, share ideas, and build new friendships.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 5 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-700">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-link"></i> Talentians</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Talentians Show</h4>
+                        <p class="text-gray-300">Crack the word chain from visual clues.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">Taletians</h4>
+                            <p class="text-gray-300">A unique event where you connect the dots! Solve visual clues to unravel a chain of words and emerge victorious.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 6 -->
+            <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mb-4">
+                <div class="container-box group animate-slide-in-left delay-800">
+                    <div class="initial-content">
+                        <div class="event-icon-circle"><i class="fas fa-chalkboard-teacher"></i>Price</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Price Disturbution</h4>
+                        <p class="text-gray-300">Learn something new - hands-on and engaging.</p>
+                    </div>
+                    <div class="hover-content" style="background-image: url('teacher-giving-presentation-classroom.jpg');">
+                        <div class="details-overlay">
+                            <h4 class="text-xl font-semibold text-white mb-2">Price Distrubution</h4>
+                            <p class="text-gray-300">Participate in an interactive workshop designed to give you practical skills and insights into emerging technologies. Hands-on learning guaranteed!</p>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>     
+
+
+    <section>
+    <div class="container text-center">
+      <h1 class="text-white mb-5">special segment</h1>
+      <div class="row justify-content-center align-items-stretch">
+        <!-- Card 1 -->
+        <div class="col-12 col-md-5 mb-4 d-flex">
+          <div class="card-custom w-100 equal-height">
+            <div class="icon-style">
+              <i class="bi bi-trophy-fill"></i>
+            </div>
+            <h5>Prize Distribution</h5>
+            <p>Honoring our winners</p>
+            <p>Winners, runners, and all-rounders will be honored.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-md-5 mb-4 d-flex">
+          <div class="card-custom w-100 equal-height">
+            <div class="icon-style">
+              <i class="bi bi-music-note-list"></i>
+            </div>
+            <h5>DJ / Celebration Hour</h5>
+            <p>Let the party begin!</p>
+            <p>Close the day with beats, lights, and cheers!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!--special segment end-->
+
+<section class="registration-section">
+  <h2 class="registration-heading">Registration & Accommodation</h2>
+  <div class="registration-cards-container">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <h3>Registration Details</h3>
+      <p><strong>Fee:</strong> ₹250 per participant (valid for both days).</p>
+      <p>Online & offline registration available.</p>
+      <p>Access to all technical & cultural events.</p>
+      <p>Lunch included both days.</p>
+      <p>Free stay for outstation students with prior info.</p>
+      <a href="#" class="register-button" target="_blank">
+        Register Now
+        <span></span><span></span><span></span><span></span>
+      </a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <h3>Outcomes of MECHFORGE2K25</h3>
+      <ul>
+        <li><strong>Showcase Talent:</strong> Present your projects.</li>
+        <li><strong>Networking:</strong> Meet students & experts.</li>
+        <li><strong>Prizes:</strong> Win rewards, certificates.</li>
+        <li><strong>Upskill:</strong> Join workshops & sessions.</li>
+        <li><strong>Fun:</strong> DJ, vibes & celebration!</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+<!-- About College Section -->
+<section class="info-card college-card">
+  <img src="college-logo.png" alt="College Logo" class="info-logo left" />
+  <h2>About the College</h2>
+  <p>
+    Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College is a premier institution offering top-tier technical education and innovation. Located in Chennai, the college is known for its commitment to academic excellence, industry collaboration, and holistic student development. It is affiliated with Anna University and accredited by NBA and NAAC, reflecting its high educational standards. With a focus on research, entrepreneurship, and inclusive growth, Vel Tech High Tech nurtures talent to meet the global demands of the 21st century. Its vibrant campus life, experienced faculty, and state-of-the-art infrastructure create a dynamic learning environment.
+  </p>
+</section>
+
+<!-- About Department Section -->
+<section class="info-card mech-card">
+  <img src="mechanical-logo.png" alt="Mechanical Logo" class="info-logo right" />
+  <h2>About the Department of Mechanical Engineering</h2>
+  <p>
+    The Department of Mechanical Engineering at Vel Tech High Tech is a hub of innovation and hands-on learning. It aims to equip students with the technical knowledge, analytical skills, and creative problem-solving abilities required in today’s industrial landscape. With modern laboratories, dedicated research centers, and strong industry partnerships, the department ensures students receive real-world exposure. The faculty, comprising experienced academicians and industry professionals, guide students in areas like thermal engineering, manufacturing, design, and robotics. Regular workshops, guest lectures, and technical symposiums prepare students for successful engineering careers and higher studies.
+  </p>
+</section>
+        </div>
+    </div>
+</div>
+
+
+
+<!--COMMITEE DETAILS -->
+    <!-- Organizing Committee Section -->
+<section id="committee">
+  <h2 class="main-heading">Organizing Committee</h2>
+
+  <!-- Chief Patrons -->
+<h3 class="member-title">CHEIF PATRONS</h3>
+<div class="member-grid">
+  <div class="member-card-1">
+    <img src="rangarajan.jpg" class="member-photo" alt="Rangarajan">
+    <div class="person-info">
+      <h4>COL.PROF.VEL,SHRI.Dr.R.Rangarajan</h4>
+      <p>Founder President & Chairman</p>
+    </div>
+  </div>
+  <div class="member-card">
+    <img src="sakunthala.jpg" class="member-photo" alt="Skauthala">
+    <div class="person-info">
+      <h4>Dr.Sakunthala Rangarajan</h4>
+      <p>Foundress President & Vice Chairman</p>
+    </div>
+  </div>
+</div>
+
+<!-- Patron Section -->
+<h3 class="member-title">PATRON</h3>
+<div class="member-grid">
+  <div class="member-card">
+    <img src="princi.jpg" alt="Dr.E.Kamalanaban" class="member-photo">
+    <div class="member-info">
+      <h4 class="member-name">PROF.Dr.E.Kamalanaban</h4>
+      <p class="member-role">Principal</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- Deans -->
+<h3 class="member-title">CONVENERS</h3>
+<div class="member-grid">
+  <div class="member-card-1">
+    <img src="img1.jpeg" class="member-photo" alt="Ravi">
+    <div class="person-info">
+      <h4>Dr.V.R.Ravi</h4>
+      <p>Professor & Dean-Academics</p>
+    </div>
+  </div>
+  <div class="member-card">
+    <img src="img2.webp" class="member-photo" alt="Suresh">
+    <div class="person-info">
+      <h4>Dr.R.Suresh</h4>
+      <p>Professor & Dean-SoMC</p>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Co -converes -->
+  <h3 class="member-title">CO - CONVENERS</h3>
+  <div class="conveners-grid">
+    <!--Vijaya sarathi-->
+    <div class="conveners-card">
+      <img src="img3.webp" class="conveners-photo" alt="Vijayasarathi">
+      <div class="person-info">
+        <h4>Dr.P.Vijayasarathi</h4>
+        <p>Dean-IQAC</p>
+      </div>
+    </div>
+    <!--Gopinath-->
+    <div class="conveners-card">
+      <img src="img1.jpeg" class="conveners-photo" alt="Gopinath">
+      <div class="person-info">
+        <h4>Dr.M.Gopinath</h4>
+        <p>Dean-CCA</p>
+      </div>
+    </div>
+    <!--Palani-->
+    <div class="conveners-card">
+      <img src="img4.jpeg" class="conveners-photo" alt="Palanisamy">
+      <div class="person-info">
+        <h4>Dr.R.Palanisamy</h4>
+        <p>Head of Mech</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACULTY COORDINATORS -->
+  <h3 class="member-title">FACULTY COORDINATORS</h3>
+  <div class="faculty-grid">
+    <div class="faculty-card">
+      <img src="img1.jpeg" class="faculty-photo" alt="Rajamanickam" >
+      <div class="person-info">
+        <h4>Dr.S.Rajamanickam</h4>
+        <p>Assistant Professor</p>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <img src="img3.webp" class="faculty-photo" alt="Parthiban">
+      <div class="person-info">
+        <h4>Dr.K.Parthiban</h4>
+        <p>Assistant Professor</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANIZING COMMITTEE-->
+  <h3 class="member-title">ORGANIZING COMMITTEE</h3>
+  <div class="organizing-grid">
+    <!--Gayathiri-->
+    <div class="organizing-card">
+      <img src="girl img.jpg" class="organizing-photo" alt="Gayathri" >
+      <div class="person-info">
+        <h4>Dr.N.Gayathri</h4>
+        <p>Associate professor</p>
+      </div>
+    </div>
+    <!--Babu-->
+    <div class="organizing-card">
+      <img src="img3.webp" class="organizing-photo" alt="Babu">
+      <div class="person-info">
+        <h4>Dr.T.V.B.Babu</h4>
+        <p>Assistant Professor</p>
+      </div>
+    </div>
+    <!--Hari-->
+    <div class="organizing-card">
+      <img src="img2.webp"  class="organizing-photo" alt="Harikrishnaraj">
+      <div class="person-info">
+        <h4>Dr.S.Harikrishnaraj</h4>
+        <p>Assistant Professor</p>
+      </div>
+    </div>
+    <!--Senthil kumaar-->
+    <div class="organizing-card">
+      <img src="img1.jpeg"  class="organizing-photo" alt="Senthil Kumar">
+      <div class="person-info">
+        <h4>Dr.Senthil Kumar</h4>
+        <p>Assistant Professor</p>
+      </div>
+    </div>
+  </div>
+
+  <!--2nd card for faculty coordinators-->
+  <div class="organizing-grid">
+    <!--  Thalib-->
+      <div class="organizing-card" >
+        <img src="img1.jpeg" class="organizing-photo" alt="Mohammed Thalib Basha">
+        <div class="person-info">
+          <h4>Dr.G.Mohammed Thalib Basha</h4>
+          <p>Assistant Professor</p>
+        </div>
+      </div>
+      <!--Venkatesan-->
+      <div class="organizing-card">
+        <img src="img2.webp"  class="organizing-photo" alt="Venkatesan">
+        <div class="person-info">
+          <h4>Mr.K.Venkatesan</h4>
+          <p>Assistant Professor</p>
+        </div>
+      </div>
+      <!--Yogesh-->
+      <div class="organizing-card">
+        <img src="img3.webp"  class="organizing-photo" alt="Yogesh">
+        <div class="person-info">
+          <h4>Mr.V.Yogesh</h4>
+          <p>Assistant Professor</p>
+        </div>
+      </div>
+      <!--Vel-->
+      <div class="organizing-card">
+        <img src="img3.webp"  class="organizing-photo" alt="Velmurugan">
+        <div class="person-info">
+          <h4>Mr.S.Velmurugan</h4>
+          <p>Assistant Professor</p>
+        </div>
+      </div>
+  </div>
+
+
+
+
+  <!--Team-->
+  <h3 class="member-title">Team</h3>
+  <div class="team-member-grid ">
+    <!-- 4th year-->
+    <div class="team-member-card">
+      <img src="imgforteam.jpeg" class="team-image" alt="MOHAMED KHALESHA MASTHAN">  
+      <div class="person-info">
+        <h4>MOHAMED KHALESHA MASTHAN A</h4>
+        <p>Position</p>
+      </div>
+    </div>
+    <div class="team-member-card"><img src="masthan.jpg" class="team-image" alt="MOHAMED KHALESHA MASTHAN">  <div class="person-info"><h4>MOHAMED KHALESHA MASTHAN A</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="JOYAL JEFFERSON">           <div class="person-info"><h4>JOYAL JEFFERSON P</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="KATHIRAVAN">                <div class="person-info"><h4>KATHIRAVAN G</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="SIDDHARTHAN">               <div class="person-info"><h4>SIDDHARTHAN N</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="RAM RAGUL">                 <div class="person-info"><h4>RAM RAGUL V</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="GOKUL">                     <div class="person-info"><h4>GOKUL V</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="RAGUL">                     <div class="person-info"><h4>RAGUL S</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="sathiyapriya.jpg"    class="team-image" alt="SATHIYAPRIYA">              <div class="person-info"><h4>SATHIYAPRIYA J</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="VISHNU PRABHAKARAN">        <div class="person-info"><h4>VISHNU PRABHAKARAN M</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="">                          <div class="person-info"><h4>Team Member 2</h4><p>Position</p></div></div>
+
+    <!--3rd Year-->
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="HIMALAN">       <div class="person-info"><h4>HIMALAN R</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="THIRUMURTHY">   <div class="person-info"><h4>THIRUMURTHY T</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="RAVI SANTHARAN"><div class="person-info"><h4>RAVI SANTHARAN </h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="PAVAN">         <div class="person-info"><h4>PAVAN J</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="GURU SAKTHI">   <div class="person-info"><h4>GURU SAKTHI</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="RANJITH KUMAR"> <div class="person-info"><h4>RANJITH KUMAR</h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="SURYA">         <div class="person-info"><h4>SURYA </h4><p>Position</p></div></div>
+    <div class="team-member-card"><img src="imgforteam.jpeg" class="team-image" alt="JAYA PRAKASH">  <div class="person-info"><h4>JAYA PRAKASH</h4><p>Position</p></div></div>
+    <div class="organizing-card"><img src="dummy13.jpg"><div class="person-info"><h4>Team Member 1</h4><p>Position</p></div></div>
+    <div class="organizing-card"><img src="dummy14.jpg"><div class="person-info"><h4>Team Member 2</h4><p>Position</p></div></div>
+    <div class="organizing-card"><img src="dummy15.jpg"><div class="person-info"><h4>Team Member 3</h4><p>Position</p></div></div>
+    <!-- Add more up to 24 -->
+  </div>
+</section>
+<!-- FAQ Section -->
+<section id="faq" class="py-20 px-6 bg-[#070329] relative overflow-hidden">
+  <div class="container mx-auto">
+    <h2 class="text-4xl section-title mb-10 text-center animate-slide-in-left text-white">Frequently Asked Questions</h2>
+    <div class="max-w-3xl mx-auto">
+
+      <!-- FAQ Item -->
+      <div class="faq-item animate-slide-in-left delay-100">
+        <div class="faq-question" data-faq="1">
+          <span>What is MECHFORGE2K25?</span>
+          <i class="fas fa-chevron-down icon"></i>
+          <div class="car-line">
+            <img src="bmw-removebg-preview.png" alt="car" class="car-icon" />
+          </div>
+        </div>
+        <div class="faq-answer" id="faq-answer-1">
+          <p>MECHFORGE2K25 is a two-day technical and cultural symposium organized by the Mechanical Department of Vel Tech High Tech.</p>
+        </div>
+      </div>
+
+      <div class="faq-item animate-slide-in-left delay-200">
+        <div class="faq-question" data-faq="2">
+          <span>Who can participate in MECHFORGE2K25?</span>
+          <i class="fas fa-chevron-down icon"></i>
+          <div class="car-line">
+            <img src="bmw-removebg-preview.png" alt="car" class="car-icon" />
+          </div>
+        </div>
+        <div class="faq-answer" id="faq-answer-2">
+          <p>Students from various colleges and universities are welcome to participate in both technical and cultural events.</p>
+        </div>
+      </div>
+
+      <div class="faq-item animate-slide-in-left delay-300">
+        <div class="faq-question" data-faq="3">
+          <span>What is the registration fee?</span>
+          <i class="fas fa-chevron-down icon"></i>
+          <div class="car-line">
+            <img src="bmw-removebg-preview.png" alt="car" class="car-icon" />
+          </div>
+        </div>
+        <div class="faq-answer" id="faq-answer-3">
+          <p>The registration fee is ₹250 per participant, which covers all events and includes lunch on both days.</p>
+        </div>
+      </div>
+
+      <div class="faq-item animate-slide-in-left delay-400">
+        <div class="faq-question" data-faq="4">
+          <span>Is accommodation provided for outstation participants?</span>
+          <i class="fas fa-chevron-down icon"></i>
+          <div class="car-line">
+            <img src="bmw-removebg-preview.png" alt="car" class="car-icon" />
+          </div>
+        </div>
+        <div class="faq-answer" id="faq-answer-4">
+          <p>Yes, free accommodation is provided with prior intimation. Please contact the organizers for more info.</p>
+        </div>
+      </div>
+
+      <div class="faq-item animate-slide-in-left delay-500">
+        <div class="faq-question" data-faq="5">
+          <span>How can I register for the event?</span>
+          <i class="fas fa-chevron-down icon"></i>
+          <div class="car-line">
+            <img src="bmw-removebg-preview.png" alt="car" class="car-icon" />
+          </div>
+        </div>
+        <div class="faq-answer" id="faq-answer-5">
+          <p>You can register online or offline. Refer to the "Register" section for the portal and details.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-secondary">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl section-title mb-10 animate-slide-in-left">Get in Touch</h2>
+            <div class="flex flex-col md:flex-row gap-8 justify-center">
+                <div class="w-full md:w-1/2 lg:w-1/3 container-box animate-slide-in-left delay-100">
+                    <h3 class="text-2xl font-semibold text-accent mb-4">Contact Details</h3>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-user-tie mr-2 text-accent"></i> Dr. S. Rajamanickam: +91 8056036899</p>
+                    <p class="text-300 mb-2"><i class="fas fa-user-tie mr-2 text-accent"></i> Dr. K. Parthiban: +91 9626523917</p>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-envelope mr-2 text-accent"></i> <a href="mailto:Mechforge2k25@gmail.com" class="text-gray-300 hover:text-white transition-colors duration-300">Mechforge2k25@gmail.com</a></p>
+                    <p class="text-gray-300"><i class="fas fa-map-marker-alt mr-2 text-accent"></i> Vel Tech High Tech, Mechanical Dept. Block</p>
+                </div>
+                <div class="w-full md:w-1/2 lg:w-1/3 container-box animate-slide-in-left delay-200">
+                    <h3 class="text-2xl font-semibold text-accent mb-4">Event Location</h3>
+                    <p class="text-gray-300 mb-4">Find us easily on the map:</p>
+                    <!-- Placeholder for map or QR code -->
+                    <img src="https://maps.app.goo.gl/h8ocsxuVRpeivMch9" alt="QR Code for Location" class="mx-auto rounded-lg shadow-md">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    <p>&copy; 2025 All Rights Reserved | <strong>MECHFORGE2K25</strong></p>
+    <p>
+      Developed by <strong>
+        <a >Mechanical Department : TechTorque</a>
+      </strong>
+    </p>
+
+    <div class="footer-icons">
+      <a href="https://instagram.com" target="_blank" class="icon-link">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="mailto:mechforge2k25@gmail.com" class="email-link">
+        mechforge2k25@gmail.com
+      </a>
+    </div>
+
+    <div class="footer-events">
+      <a href="https://example.com/events" class="events-link">
+        View Events Page
+      </a>
+    </div>
+  </div>
+  <h1 class="developers-heading">Meet the Developers – TechTorque</h1>
+</footer>
+<!-- Developers Profile Section -->
+
+<div class="developer-container">
+  
+
+  <!-- Developer: Ravi -->
+  <div class="developer-card">
+    <div class="gradient-border">
+      <img src="img4.jpeg" alt="Ravi Santharan">
+      <div class="developer-name">Ravi Santharan</div>
+      <div class="developer-role">Frontend Developer</div>
+      <div class="developer-desc">
+        An learner with a passion for web development and a drive to create clean, user-focused websites.
+      </div>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/ravisanthran?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/ravisanthran.v.m?igsh=MW53dXYxeWFuM3Qzbw=="><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Developer: Thirumurthy -->
+  <div class="developer-card">
+    <div class="gradient-border">
+      <img src="img4.jpeg" alt="Thirumurthy T">
+      <div class="developer-name">Thirumurthy T</div>
+      <div class="developer-role">Frontend Developer</div>
+      <div class="developer-desc">
+        Frontend Developer from a mechanical background, passionate about web development and EV technology.
+      </div>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/thirumurthythirumalai/"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/___thruxx.17x?igsh=MXExajJvcmlrd2xzZA=="><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Developer: Gokul -->
+  <div class="developer-card">
+    <div class="gradient-border">
+      <img src="c:\Users\gokul\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\498F2C21688F6451D9F5FD09D53EDDA7\WhatsApp Image 2025-08-04 at 16.39.33_05fdce5c.jpg" alt="Gokul">
+      <div class="developer-name">Gokul V</div>
+      <div class="developer-role">Data Analyst</div>
+      <div class="developer-desc">
+        Data enthusiast with UI/UX interest, passionate about building meaningful digital experiences for my department.
+      </div>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/gokul-vijayakumar-36a9a2338"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/gokul_vijayakumar88?igsh=cXV5YW5lc2k4MjVt"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 🧠 Chatbot Container -->
+<div class="chatbot">
+  <div class="chat-header" onclick="toggleChat()">🤖 Chat with us</div>
+  <div class="chat-body" id="chatBody">
+    <div class="messages" id="messages">
+      <div class="bot-msg">Hi! How can I help you?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your message..." onkeydown="handleKey(event)" />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+
+
+</body>
+</html>
+
+
+  
+
+
+
+
+    <!-- Bootstrap JS and Popper.js (required for Bootstrap's JavaScript components) -->
+    <!-- IMPORTANT: These scripts must be at the end of the body for Bootstrap's JS to work -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+      <script src="mechforgecode.js"></script>
+</body>
+</html>

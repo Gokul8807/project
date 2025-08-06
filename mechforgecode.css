@@ -1,0 +1,1773 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box !important;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: table;
+  width: 100%;
+  height: 100%;
+  background-color: #111;  /* Background color */
+  color: #f2f2f2;  /* Text color */
+  line-height: 1.6;
+  position: relative;
+  font-family: sans-serif;
+  overflow: hidden;
+}
+
+.lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  margin: auto;
+  width: 90vw;
+  display: flex;
+  justify-content: space-between; /* Distribute lines evenly */
+}
+
+.line {
+  position: relative;
+  width: 1px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.line::after {
+  content: '';
+  display: block;
+  position: absolute;
+  height: 15vh;
+  width: 100%;
+  top: -50%;
+  left: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 75%, #ffffff 100%);
+  animation: drop 7s 0s infinite;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.4, 0.26, 0, 0.97);
+}
+
+/* Colored lines with staggered delays */
+.line:nth-child(1)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #FF4500 75%, #FF4500 100%);
+  animation-delay: 0.5s;
+}
+
+.line:nth-child(2)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #32CD32 75%, #32CD32 100%);
+  animation-delay: 1s;
+}
+
+.line:nth-child(3)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #1E90FF 75%, #1E90FF 100%);
+  animation-delay: 1.5s;
+}
+
+.line:nth-child(4)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #FFD700 75%, #FFD700 100%);
+  animation-delay: 2s;
+}
+
+.line:nth-child(5)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #8A2BE2 75%, #8A2BE2 100%);
+  animation-delay: 2.5s;
+}
+
+.line:nth-child(6)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #20B2AA 75%, #20B2AA 100%);
+  animation-delay: 3s;
+}
+
+.line:nth-child(7)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #DC143C 75%, #DC143C 100%);
+  animation-delay: 3.5s;
+}
+
+.line:nth-child(8)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #00FA9A 75%, #00FA9A 100%);
+  animation-delay: 4s;
+}
+
+.line:nth-child(9)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #FF1493 75%, #FF1493 100%);
+  animation-delay: 4.5s;
+}
+
+.line:nth-child(10)::after {
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #00BFFF 75%, #00BFFF 100%);
+  animation-delay: 5s;
+}
+
+@keyframes drop {
+  0% {
+    top: -50%;
+  }
+  100% {
+    top: 110%;
+  }
+}
+
+
+
+
+/*nav bar css styling start*/
+/* Custom Navbar Styling */
+.custom-navbar {
+    background-color: #000000; /* Main navbar background */
+    padding: 0.8rem 1rem; /* Adjust padding as needed */
+    /* Ensure position is relative for absolutely positioned elements inside */
+    position: relative;
+    z-index: 10; /* Ensure navbar is above other content */
+}
+
+.navbar-brand .navbar-logo {
+    height: 40px; /* Adjust logo size */
+    width: auto;
+    margin-right: 10px;
+    border-radius: 5px; /* Slightly rounded corners for the logo placeholder */
+}
+
+.navbar-brand .logo-text {
+    font-family: 'Montserrat', sans-serif; /* A modern font for the logo text */
+    font-weight: 700; /* Bold */
+    font-size: 1.8rem; /* Larger font size for the brand name */
+    color: #74f0ed; /* Cyan color for the text */
+    margin-top: 5px;
+}
+
+.nav-link {
+    color: #ea445a !important; /* Red for nav links */
+    font-weight: 500;
+    margin-right: 15px; /* Spacing between links */
+    transition: color 0.3s ease; /* Smooth transition for color on hover */
+
+    /* --- New/Modified properties for the custom hover effect --- */
+    position: relative; /* Essential for positioning the ::after pseudo-element */
+    overflow: hidden; /* Ensures the curved line is clipped when animating */
+    padding-bottom: 8px; /* Add padding to make space for the underline */
+}
+
+/* Base style for the hover line (hidden by default) */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -15px; /* Start slightly below the visible area */
+    left: 50%; /* Center the line */
+    width: 120%; /* Make it wider than the text to get the curve effect */
+    height: 15px; /* Height of the curved line */
+    background-color: transparent; /* No background color initially */
+    border: 2px solid white; /* White border for the line */
+    border-radius: 0 0 50% 50%; /* Top corners sharp, bottom corners rounded for the curve */
+    border-top: none; /* Remove the top border to create the open curve */
+    transform: translate(-50%, 0) scale(0); /* Start hidden and scaled down */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth animation */
+    /* Use a cubic-bezier for a more dynamic "snap" effect */
+    opacity: 0; /* Start invisible */
+    z-index: -1; /* Place it behind the text */
+}
+
+/* Hover state for the nav-link */
+.nav-link:hover {
+    color: #74f0ed !important; /* Cyan on text hover */
+}
+
+
+
+/* Hover state for the ::after pseudo-element */
+.nav-link:hover::after {
+    transform: translate(-50%, 0) scale(1); /* Expand and move up to reveal */
+    bottom: 0; /* Position at the bottom of the link */
+    opacity: 1; /* Make visible */
+}
+
+/* Styling for the active link */
+.nav-item.active .nav-link {
+    color: #74f0ed !important; /* Cyan for the active link */
+    border-bottom: 2px solid #74f0ed; /* Underline for active link */
+    padding-bottom: 3px; /* Adjust padding to not conflict with hover effect */
+}
+
+/* If you want the active link to also have the curved bottom: */
+.nav-item.active .nav-link::after {
+    transform: translate(-50%, 0) scale(1);
+    bottom: 0;
+    opacity: 1;
+    transition: none; /* No transition for the active state to appear immediately */
+}
+
+/* Navbar Toggler Button Styling */
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.1); /* Light border for toggler */
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba%28116, 240, 237, 0.8%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    /* Custom icon color for the toggler (cyan) */
+}
+
+/* Responsive Adjustments (for smaller screens) */
+@media (max-width: 991.98px) {
+    .navbar-brand {
+        text-align: center;
+        width: 100%; /* Ensure brand takes full width for centering */
+    }
+
+    .navbar-toggler {
+        position: absolute; /* Position toggler for better alignment */
+        right: 15px;
+        top: 10px;
+    }
+
+    .navbar-collapse {
+        margin-top: 10px; /* Space above collapsed menu */
+    }
+
+    .navbar-nav {
+        text-align: center; /* Center nav items when collapsed */
+        width: 100%;
+    }
+
+    .nav-item {
+        margin: 5px 0; /* Vertical spacing for collapsed items */
+    }
+
+    .nav-item .nav-link { /* Target nav-link inside nav-item */
+        padding-bottom: 3px; /* Reset padding for mobile */
+    }
+
+    .nav-item.active .nav-link {
+        border-bottom: none; /* Remove underline for active in mobile view */
+    }
+
+    /* Hide the custom hover effect on smaller screens for cleaner look */
+    .nav-link::after {
+        display: none;
+    }
+}
+
+
+
+/*nav bar css styling ends*/
+
+
+
+/* section home page css starts */
+
+
+:root {
+    --color-accent: #a78bfa;
+    --color-primary-dark: #250c4c;
+}
+
+/* Updated background for body and html */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #3498db; /* Solid blue background */
+    overflow-x: hidden; /* Keep overflow-x hidden for consistency */
+}
+
+#home-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0a0e22;
+}
+
+#home-section .bg-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #253480, #47454a);
+    opacity: 0.9;
+    z-index: 0;
+}
+
+#home-section > div {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+#main-title {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #74F0ED;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+#main-title .accent-2k25 {
+    color: #a78bfa;
+}
+
+.tagline {
+    font-size: 1.5rem;
+    color: #e0e0e0;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.date-location {
+    font-size: 1.1rem;
+    color: #bdbdbd;
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.explore-button {
+    display: inline-block;
+    background-color: #a78bfa;
+    color: #250c4c;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 2rem;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.explore-button:hover {
+    background-color: #8b5cf6;
+    transform: translateY(-2px);
+    text-decoration: none;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 768px) {
+    #main-title {
+        font-size: 6rem;
+    }
+    .tagline {
+        font-size: 2rem;
+    }
+    .date-location {
+        font-size: 1.25rem;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown 1s ease-out forwards;
+    opacity: 0;
+}
+
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+
+:root {
+    --color-accent: #a78bfa;
+    --color-primary-dark: #250c4c;
+    --color-dark-blue-bg: #0a0e22;
+    --color-container-bg: #0b0e4e;
+    --color-gray-text: #d1d5db;
+    --color-light-gray-text: #e0e0e0;
+}
+
+/* section home page css ends  */
+
+/* cs animation button satrts here */
+
+.explore-animated-button {
+  position: relative;
+  display: inline-block;
+  padding: 15px 25px;
+  margin-top: 2rem;
+  color: #03e9f4;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: 0.5s;
+  letter-spacing: 3px;
+  overflow: hidden;
+  border-radius: 10px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.explore-animated-button:hover {
+  background: #03e9f4;
+  color: #050801;
+  box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
+    0 0 200px #03e9f4;
+}
+
+.explore-animated-button span {
+  position: absolute;
+  display: block;
+}
+
+.explore-animated-button span:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #03e9f4);
+  animation: animate1 1s linear infinite;
+}
+.explore-animated-button span:nth-child(2) {
+  top: -100%;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #03e9f4);
+  animation: animate2 1s linear infinite;
+  animation-delay: 0.25s;
+}
+.explore-animated-button span:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(270deg, transparent, #03e9f4);
+  animation: animate3 1s linear infinite;
+  animation-delay: 0.5s;
+}
+.explore-animated-button span:nth-child(4) {
+  bottom: -100%;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(360deg, transparent, #03e9f4);
+  animation: animate4 1s linear infinite;
+  animation-delay: 0.75s;
+}
+
+@keyframes animate1 {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+@keyframes animate2 {
+  0% { top: -100%; }
+  50%, 100% { top: 100%; }
+}
+@keyframes animate3 {
+  0% { right: -100%; }
+  50%, 100% { right: 100%; }
+}
+@keyframes animate4 {
+  0% { bottom: -100%; }
+  50%, 100% { bottom: 100%; }
+}
+
+/* css animation button ends */
+
+
+/* Event Section Styling */
+.event-page-section-container {
+    font-family: 'Inter', sans-serif;
+    background-color: #151226;
+    color: #E0E0E0;
+    padding: 3rem 1rem;
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Base styles for the container box (individual event cards) */
+.container-box {
+    background-color: #2D2359;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    width: 300px;
+    height: 300px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for the entire card */
+.container-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Initial content visible by default */
+.initial-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 10;
+}
+
+/* Initial state of the icon circle */
+.event-icon-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #4A3B7C;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #E0E0E0;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+/* Style for Font Awesome icons within the circle */
+.event-icon-circle .fas {
+    font-size: 2.5rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Hover content (image background + details overlay) */
+.hover-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    border-radius: 1rem;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Overlay for text readability on top of the image */
+.details-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hover effects on the container-box */
+.container-box:hover .initial-content {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.container-box:hover .hover-content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* For the list inside CADD WARZ, ensure it's left-aligned within its own context */
+.initial-content ul, .details-overlay ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    text-align: left;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* Keyframe animations for slide-in effect */
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-in-left {
+    animation: slide-in-left 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+/* Delay classes for staggered animation */
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-900 { animation-delay: 0.9s; }
+
+/* Responsive Adjustments for Mobile View (Event Cards) */
+@media (max-width: 767px) {
+    .container-box {
+        width: 100%;
+        height: 250px;
+        max-width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .initial-content {
+        padding: 1rem;
+    }
+
+    .event-icon-circle {
+        width: 80px;
+        height: 80px;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .event-icon-circle .fas {
+        font-size: 2rem;
+    }
+
+    .initial-content h4, .details-overlay h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .initial-content p, .details-overlay p, .initial-content ul, .details-overlay ul {
+        font-size: 0.9rem;
+    }
+
+    .initial-content ul, .details-overlay ul {
+        padding-left: 1rem;
+    }
+}
+
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* The original body background was removed as per your instruction */
+/* body {
+  background: #0f0f1c;
+  color: #f8f8f8;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: "Poppins", sans-serif;
+} */
+
+.registration-section {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.registration-heading {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ff5edf;
+  margin-bottom: 2.5rem;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px #ff5edf88;
+}
+
+.registration-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* Card Styling */
+.card {
+  position: relative;
+  width: 350px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  overflow: hidden;
+  padding: 2rem;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    rgba(0, 242, 254, 0.15),
+    rgba(255, 94, 223, 0.1),
+    transparent
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0 25px #ff5edf66, 0 0 50px #00f2fe33;
+}
+
+.card h3 {
+  color: #ff5edf;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 6px #ff5edf88;
+}
+
+.card p,
+.card li {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #f0f0f0;
+}
+
+.card ul {
+  text-align: left;
+  padding-left: 1.2rem;
+}
+
+/* The repeated body and registration sections were removed to avoid redundancy */
+/*
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f0f1c;
+  color: #f8f8f8;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: "Poppins", sans-serif;
+}
+
+.registration-section {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.registration-heading {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #4816c6;
+  margin-bottom: 2.5rem;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px #2f1bc488;
+}
+
+.registration-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+*/
+
+/* Card Styling (second instance, removed for redundancy) */
+/*
+.card {
+  position: relative;
+  width: 350px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  overflow: hidden;
+  padding: 2rem;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    rgba(0, 242, 254, 0.15),
+    rgba(255, 94, 223, 0.1),
+    transparent
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0 25px #250da966, 0 0 50px #00f2fe33;
+}
+
+.card h3 {
+  color: #121aa9;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 6px #0e0ec388;
+}
+
+.card p,
+.card li {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #f0f0f0;
+}
+
+.card ul {
+  text-align: left;
+  padding-left: 1.2rem;
+}
+*/
+
+/* 🔥 Glowing Register Button (only this section is custom styled) */
+.register-button {
+  position: relative;
+  display: inline-block;
+  padding: 25px 30px;
+  margin-top: 1.5rem;
+  color: #03e9f4;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: 0.5s;
+  letter-spacing: 4px;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Raleway", sans-serif;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.register-button:hover {
+  background: #03e9f4;
+  color: #050801;
+  box-shadow: 0 0 5px #03e9f4,
+              0 0 25px #03e9f4,
+              0 0 50px #03e9f4,
+              0 0 200px #03e9f4;
+  -webkit-box-reflect: below 1px linear-gradient(transparent, #0005);
+}
+
+.register-button span {
+  position: absolute;
+  display: block;
+}
+
+.register-button span:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #03e9f4);
+  animation: animate1 1s linear infinite;
+}
+
+@keyframes animate1 {
+  0% {
+    left: -100%;
+  }
+  50%, 100% {
+    left: 100%;
+  }
+}
+
+.register-button span:nth-child(2) {
+  top: -100%;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #03e9f4);
+  animation: animate2 1s linear infinite;
+  animation-delay: 0.25s;
+}
+
+@keyframes animate2 {
+  0% {
+    top: -100%;
+  }
+  50%, 100% {
+    top: 100%;
+  }
+}
+
+.register-button span:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(270deg, transparent, #03e9f4);
+  animation: animate3 1s linear infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes animate3 {
+  0% {
+    right: -100%;
+  }
+  50%, 100% {
+    right: 100%;
+  }
+}
+
+.register-button span:nth-child(4) {
+  bottom: -100%;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(360deg, transparent, #03e9f4);
+  animation: animate4 1s linear infinite;
+  animation-delay: 0.75s;
+}
+
+@keyframes animate4 {
+  0% {
+    bottom: -100%;
+  }
+  50%, 100% {
+    bottom: 100%;
+  }
+}
+
+
+/* 3D Info Card Styling */
+.info-card {
+  background: radial-gradient(circle at top left, #1f1f2e, #0f0f1c);
+  padding: 2rem;
+  margin: 3rem auto;
+  max-width: 850px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgba(0, 242, 254, 0.15),
+              0 0 80px rgba(255, 94, 223, 0.1);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+.info-card h2 {
+  font-size: 2.2rem;
+  color: #03e9f4;
+  margin-bottom: 1rem;
+  text-align: center;
+  text-shadow: 0 0 4 px rgba(3, 233, 244, 0.6);
+}
+
+.info-card p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #f0f0f0;
+  text-align: justify;
+}
+
+/* Floating Animation */
+@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0px) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateY(2deg);
+  }
+}
+
+/* Section-Specific Color Shadows */
+.college-card {
+  box-shadow: 0 0 25px #ff5edf44, 0 0 55px #03e9f422;
+}
+
+.mech-card {
+  box-shadow: 0 0 25px #03e9f433, 0 0 55px #ff5edf22;
+}
+
+
+
+
+/* FAQ Section Styles */
+/* Background car animation */
+.car-animation {
+  position: absolute;
+  top: 10%;
+  left: -100px;
+  width: 80px;
+  height: 40px;
+  background: url('https://cdn-icons-png.flaticon.com/512/743/743007.png') no-repeat center/contain;
+  animation: drive 10s linear infinite;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+@keyframes drive {
+  0% {
+    left: -100px;
+  }
+  100% {
+    left: 110%;
+  }
+}
+
+.faq-item {
+  background-color: #0b0e4e;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 5px 15px rgba(147, 101, 255, 0.3);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #a78bfa;
+  background-color: #120647;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.faq-question:hover {
+  background-color: #1a1e5c;
+  transform: scale(1.01);
+}
+
+.faq-question .icon {
+  transition: transform 0.3s ease;
+}
+
+.faq-question.active .icon {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 1.5rem 0;
+  color: #e0e0e0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.faq-answer.open {
+  max-height: 300px;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.animate-slide-in-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.6s ease-out;
+}
+
+.fade-in-active {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* car animation */
+/* FAQ Styles */
+.faq-item {
+  background-color: #0b0e4e;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 5px 15px rgba(147, 101, 255, 0.3);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #a78bfa;
+  background-color: #120647;
+  transition: background-color 0.3s ease, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-question:hover {
+  background-color: #1a1e5c;
+  transform: scale(1.01);
+}
+
+.faq-question .icon {
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.faq-question.active .icon {
+  transform: rotate(180deg);
+}
+
+/* Car Animation */
+.car-line {
+  position: absolute;
+  top: 50%;
+  left: -60px;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 30px;
+  pointer-events: none;
+}
+
+.car-icon {
+  width: 50px;
+  height: 30px;
+  position: absolute;
+  left: -60px;
+}
+
+.faq-question:hover .car-icon {
+  animation: drive-car 3s linear infinite;
+}
+
+@keyframes drive-car {
+  0% {
+    left: -60px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.faq-answer {
+  padding: 0 1.5rem 0;
+  color: #e0e0e0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.faq-answer.open {
+  max-height: 300px;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.animate-slide-in-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.6s ease-out;
+}
+
+.fade-in-active {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* Responsive Car */
+@media (max-width: 640px) {
+  .car-icon {
+    width: 40px;
+    height: 25px;
+  }
+}
+/* car animation ends here */
+
+/* Commitee details css code starts */ 
+
+.person-info {
+  padding: 15px;
+}
+
+.person-info h4 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+  color: #333;
+}
+
+.person-info p {
+  margin: 0;
+  font-size: 14px;
+  color: #777;
+}
+
+
+
+
+.member-title {
+  font-size: 26px;
+  text-align: center;
+  margin: 40px 0 20px;
+  color: #333;
+
+}
+
+/* Grid Container */
+.member-grid {
+  gap: 3px;
+  display: flex; /* Add flex */
+  justify-content: center; /* Horizontally center */
+  align-items: center; /* Optional: vertically center */
+  padding: 20px;
+}
+
+
+.member-card-1 {
+  margin-right:80px;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.member-card-1:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+
+/* Card Style */
+.member-card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.member-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Image */
+.member-photo {
+  width: 450px;
+  height: 300px;
+  object-fit: cover;
+  background-color: #eee;
+}
+
+/* Info Section */
+.member-info {
+  padding: 16px;
+}
+
+.member-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 5px;
+}
+
+.member-role {
+  font-size: 14px;
+  color: #777;
+}
+
+.conveners-grid {
+  gap: 3px;
+  display: flex; /* Add flex */
+  justify-content: center; /* Horizontally center */
+  align-items: center; /* Optional: vertically center */
+  padding: 20px;
+}
+
+.conveners-card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  margin-right: 50px;
+
+}
+
+.conveners-photo {
+  width: 350px;
+  height: 280px;
+  object-fit: cover;
+  background-color: #eee;
+
+}
+
+.conveners-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.faculty-grid {
+  gap: 3px;
+  display: flex; /* Add flex */
+  justify-content: center; /* Horizontally center */
+  align-items: center; /* Optional: vertically center */
+  padding: 20px;
+}
+
+.faculty-card {
+   background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  margin-right: 50px;
+}
+
+.faculty-photo {
+  width: 300px;
+  height: 250px;
+  object-fit: cover;
+  background-color: #eee;
+
+}
+
+.faculty-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.organizing-grid {
+  gap: 3px;
+  display: flex; /* Add flex */
+  justify-content: center; /* Horizontally center */
+  align-items: center; /* Optional: vertically center */
+  padding: 20px;
+
+}
+
+.organizing-card {
+
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  margin-right: 50px;
+}
+
+.organizing-photo {
+   width: 300px;
+  height: 250px;
+  object-fit: cover;
+  background-color: #eee;
+
+}
+
+.organizing-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+
+  .member-grid,
+  .conveners-grid,
+  .faculty-grid,
+  .organizing-grid {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .member-card,
+  .member-card-1,
+  .conveners-card,
+  .faculty-card,
+  .organizing-card {
+    margin-right: 0; /* Remove horizontal spacing */
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .member-photo,
+  .conveners-photo,
+  .faculty-photo,
+  .organizing-photo {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+  }
+
+  .person-info h4 {
+    font-size: 16px;
+  }
+
+  .person-info p {
+    font-size: 13px;
+  }
+
+  .member-title,
+  .committee-title {
+    font-size: 22px;
+    margin-top: 30px;
+    margin-bottom: 10px;
+  }
+
+}
+
+/* reponsive mobile view code */
+
+.team-image {
+  width: 330px;
+  height: 200px;
+  object-fit: cover;
+  background-color: #eee;
+
+}
+
+/* team member css */ 
+
+.team-member-grid  {
+  gap: 3px;
+  display: flex; /* Add flex */
+  justify-content: center; /* Horizontally center */
+  align-items: center; /* Optional: vertically center */
+  padding: 20px;
+
+}
+
+.team-member-card {
+
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  margin-right: 50px;
+
+}
+
+.team-member-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+} 
+
+/* use this code cssfor mobile view */
+
+@media (max-width: 480px) {
+  .team-image {
+    height: 180px;
+  }
+
+  .person-info h4 {
+    font-size: 16px;
+  }
+
+  .person-info p {
+    font-size: 13px;
+  }
+}
+
+
+/* new css code for lap view */
+
+.team-member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  justify-items: center;
+}
+
+.team-member-card,
+.organizing-card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.team-member-card:hover,
+.organizing-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.team-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background-color: #eee;
+}
+
+.person-info {
+  padding: 15px;
+}
+
+.person-info h4 {
+  font-size: 18px;
+  margin: 8px 0 4px;
+  color: #333;
+}
+
+.person-info p {
+  font-size: 14px;
+  color: #777;
+}
+
+
+/* commitee details ends here */   
+
+
+
+/* footer starts here */
+
+.footer {
+  background-color: #000;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.footer p {
+  margin: 0 0 10px;
+}
+
+.footer-icons {
+  margin: 10px 0;
+}
+
+.icon-link {
+  color: white;
+  margin: 0 10px;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.email-link {
+  color: white;
+  margin: 0 10px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.footer-events {
+  margin-top: 10px;
+}
+
+.events-link {
+  color: #0af;
+  text-decoration: underline;
+}
+
+.developers-heading {
+    color: #0af;
+}
+
+
+
+/* footer ends here */
+
+
+/* developer profile */
+
+/* Container */
+.developer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #000;
+  padding: 40px 20px;
+}
+
+.developers-heading {
+  color: #41a3ff;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+/* Developer Card Grid on Large Screens */
+@media screen and (min-width: 768px) {
+  .developer-container {
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+}
+/* Main Container */
+.developer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #000;
+  padding: 40px 20px;
+}
+
+/* Heading */
+.developers-heading {
+  color: #41a3ff;
+  text-align: center;
+  margin-top: 30px;
+  font-size: 2rem;
+}
+
+/* Layout for Desktop */
+@media screen and (min-width: 768px) {
+  .developer-container {
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+}
+
+
+/* Developer Card Container */
+.developer-card {
+  margin-bottom: 30px;
+  width: 300px;
+}
+
+/* Gradient Border with Animation */
+.gradient-border {
+  position: relative;
+  padding: 2px;
+  border-radius: 20px;
+  background: linear-gradient(270deg, #00f0ff, #ff4de1, #41a3ff, #00f0ff);
+  background-size: 800% 800%;
+  animation: gradientAnim 3s ease infinite;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.gradient-border:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(65, 163, 255, 0.6);
+}
+
+/* Inner content */
+.gradient-border img,
+.gradient-border > .developer-name,
+.gradient-border > .developer-role,
+.gradient-border > .developer-desc,
+.gradient-border > .social-icons {
+  background: #111;
+  color: #fff;
+  padding: 10px 15px;
+}
+
+.gradient-border img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px 18px 0 0;
+}
+
+.developer-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding-top: 15px;
+  text-align: center;
+}
+
+.developer-role {
+  font-style: italic;
+  font-size: 0.95rem;
+  padding-bottom: 5px;
+  text-align: center;
+}
+
+.developer-desc {
+  font-size: 0.9rem;
+  padding-bottom: 10px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding-bottom: 15px;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #41a3ff;
+}
+
+/* Keyframes for Border Animation */
+@keyframes gradientAnim {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
