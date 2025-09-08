@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+  <h1 class="text-2xl font-bold">{{ article.title }}</h1>
+  <p class="text-sm text-gray-600">by {{ article.authors }}</p>
+  <div class="mt-4">
+    <h3 class="font-semibold">Abstract</h3>
+    <p class="text-sm mt-2">{{ article.abstract }}</p>
+  </div>
+  <div class="mt-4 flex gap-3">
+    {% if user.is_authenticated %}
+      <a href="/download/{{ article.id }}/" class="px-4 py-2 rounded bg-blue-600 text-white">Download PDF</a>
+      <button id="bookmark" class="px-3 py-1 rounded bg-gray-100">{{ 'Saved' if saved else 'Save' }}</button>
+    {% else %}
+      <a href="/accounts/login/" class="px-4 py-2 rounded bg-blue-600 text-white">Login to Download</a>
+    {% endif %}
+    <div class="ml-auto text-sm text-gray-500">Views: {{ article.views }} · Downloads: {{ article.downloads }} · Citations: {{ article.citations }}</div>
+  </div>
+</div>
+
+<script>
+document.getElementById('bookmark')?.addEventListener('click', async () => {
+  const res = await fetch(`/bookmark/{{ article.id }}/`, {method:'POST', headers:{'X-Requested-With':'XMLHttpRequest','X-CSRFToken':getCookie('csrftoken')}});
+  const data = await res.json();
+  alert(data.saved ? 'Saved' : 'Removed');
+});
+function getCookie(name) {
+  let v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+  return v ? v[2] : null;
+}
+</script>
+{% endblock %}

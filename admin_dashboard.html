@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-6">
+  <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+  <div class="bg-white p-4 rounded shadow">
+    <div class="flex gap-4">
+      <button onclick="showTab('visitors')" class="px-3 py-1 bg-gray-200 rounded">Visitors</button>
+      <button onclick="showTab('submissions')" class="px-3 py-1 bg-gray-200 rounded">Submissions</button>
+      <button onclick="showTab('stats')" class="px-3 py-1 bg-gray-200 rounded">Statistics</button>
+      <button onclick="showTab('content')" class="px-3 py-1 bg-gray-200 rounded">Content Mgmt</button>
+    </div>
+  </div>
+
+  <div id="visitors" class="bg-white p-4 rounded shadow">
+    <h2 class="font-semibold">Site Visitors & Logins</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+      <div class="p-4 bg-gray-50 rounded"><div class="text-2xl font-bold">{{ total_login_events }}</div><div class="text-sm">Total Logins</div></div>
+      <div class="p-4 bg-gray-50 rounded"><div class="text-2xl font-bold">{{ unique_users_logged_in }}</div><div class="text-sm">Unique Users</div></div>
+      <div class="p-4 bg-gray-50 rounded"><div class="text-2xl font-bold">{{ pending|length }}</div><div class="text-sm">Pending Submissions</div></div>
+    </div>
+
+    <h3 class="mt-4 font-semibold">Recent Logins</h3>
+    <div class="overflow-auto mt-2">
+      <table class="w-full text-sm">
+        <thead class="text-left text-gray-600"><tr><th class="p-2">User</th><th class="p-2">Email</th><th class="p-2">Time</th><th class="p-2 hidden sm:table-cell">IP</th></tr></thead>
+        <tbody>
+          {% for l in recent_logs %}
+          <tr class="border-t"><td class="p-2">{{ l.user.get_full_name|default:l.user.username }}</td><td class="p-2">{{ l.user.email }}</td><td class="p-2">{{ l.login_time }}</td><td class="p-2 hidden sm:table-cell">{{ l.ip_address }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <a href="{% url 'articles:export_users_csv' %}" class="inline-block mt-3 px-3 py-1 bg-blue-600 text-white rounded">Export Users CSV</a>
+  </div>
+
+  <div id="submissions" class="hidden bg-white p-4 rounded shadow">
+    <h2 class="font-semibold">Pending Submissions</h2>
+    {% for a in pending %}
+    <div class="border-b py-2 flex justify-between items-center">
+      <div>
+        <div class="font-semibold">{{ a.title }}</div>
+        <div class="text-sm text-gray-600">by {{ a.authors }} ({{ a.submitted_by.email }})</div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="doApprove({{ a.id }}, 'approve')" class="px-3 py-1 bg-blue-600 text-white rounded">Approve</button>
+        <button onclick="doApprove({{ a.id }}, 'reject')" class="px-3 py-1 bg-red-600 text-white rounded">Reject</button>
+      </div>
+    </div>
+    {% empty %}<p>No pending submissions.</p>{% endfor %}
+  </div>
+
+  <div id="stats" class="hidden bg-white p-4 rounded shadow">
+    <h2 class="font-semibold">Statistics</h2>
+    <canvas id="topDownloadsChart" height="150"></canvas>
+    <script>
+      const ctx = document.getElementById('topDownloadsChart').getContext('2d');
+      const labels = [{% for a in top_downloaded %}'{{ a.title|escapejs }}',{% endfor %}];
+      const data = [{% for a in top_downloaded %}{{ a.downloads }},{% endfor %}];
+      new Chart(ctx, {type:'bar', data:{labels: labels, datasets:[{label:'Downloads', data: data}]}});
+    </script>
+  </div>
+
+  <div id="content" class="hidden bg-white p-4 rounded shadow">
+    <h2 class="font-semibold">Content Management</h2>
+    <p>Manage subjects and volumes via Django Admin for now.</p>
+  </div>
+</div>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('#visitors,#submissions,#stats,#content').forEach(el=>el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+async function doApprove(id, action){
+  const res = await fetch(`/api/articles/${id}/approve/`, {method:'POST', headers:{'X-CSRFToken':getCookie('csrftoken')}, body: new URLSearchParams({action})});
+  if (res.ok) location.reload(); else alert('Failed');
+}
+function getCookie(name){let v=document.cookie.match('(^|;) ?'+name+'=([^;]*)(;|$)');return v?v[2]:null;}
+</script>
+{% endblock %}
